@@ -860,7 +860,7 @@ function render(): void {
       </div>
       <aside class="cl-hero-why" aria-label="Why it matters">
         <span class="cl-hero-why-label">WHY IT MATTERS</span>
-        <p class="cl-hero-why-text">Quantum computers will break the signatures securing today's software and identities. MPCitH builds a signature from a hash function plus one hard problem — syndrome decoding, permuted kernel, MQ — a post-quantum fallback whose assumptions differ from lattice schemes rather than being strictly weaker.</p>
+        <p class="cl-hero-why-text">Quantum computers exist today. Threatening deployed RSA and elliptic-curve signatures would require a much larger, fault-tolerant machine. MPCitH builds a signature from a hash function plus one hard problem — syndrome decoding, permuted kernel, MQ — a post-quantum fallback whose assumptions differ from lattice schemes rather than being strictly weaker.</p>
       </aside>
     </header>
 
