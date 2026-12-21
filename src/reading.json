@@ -1,0 +1,18 @@
+[
+  {
+    "doi": "10.1145/1250790.1250794",
+    "citation": "Yuval Ishai, Eyal Kushilevitz, Rafail Ostrovsky, Amit Sahai. Zero-knowledge from secure multiparty computation. Proceedings of the 39th Annual ACM Symposium on Theory of Computing, 2007, pp. 21-30.",
+    "catalogId": "CL10328",
+    "checkedUtc": "2026-12-21",
+    "label": "MPC-in-the-head construction",
+    "note": "The original STOC 2007 construction paper; its separate journal edition has a different title and DOI."
+  },
+  {
+    "label": "SHA-256 commitment component",
+    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": "CL18621",
+    "checkedUtc": "2026-12-21",
+    "note": "The hash-function standard for the SHA-256 commitments."
+  }
+]
