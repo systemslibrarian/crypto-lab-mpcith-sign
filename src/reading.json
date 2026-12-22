@@ -14,5 +14,21 @@
     "catalogId": "CL18621",
     "checkedUtc": "2026-12-21",
     "note": "The hash-function standard for the SHA-256 commitments."
+  },
+  {
+    "label": "Original Fiat–Shamir approach",
+    "citation": "Amos Fiat, Adi Shamir. How To Prove Yourself: Practical Solutions to Identification and Signature Problems. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 186–194, 1987.",
+    "doi": "10.1007/3-540-47721-7_12",
+    "catalogId": "CL14559",
+    "checkedUtc": "2026-12-22",
+    "note": "The original Fiat–Shamir work supplies the historical approach for replacing an interactive challenge with a hash-derived challenge. The lab’s MPC-in-the-head transcript has its own statement, commitments and encodings; this reference is not a proof of that custom composition."
+  },
+  {
+    "label": "Merkle hash-tree foundation",
+    "citation": "Ralph C. Merkle. A Digital Signature Based on a Conventional Encryption Function. Advances in Cryptology — CRYPTO ’87, LNCS 293, pp. 369–378, 1988.",
+    "doi": "10.1007/3-540-48184-2_32",
+    "catalogId": "CL10143",
+    "checkedUtc": "2026-12-22",
+    "note": "Merkle’s hash-tree construction supplies the foundation for authenticating a set of committed values with a compact path. This is the tree layer used by the lab’s commitments, not the same signature construction as MPC-in-the-head signing."
   }
 ]
