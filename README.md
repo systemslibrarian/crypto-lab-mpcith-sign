@@ -31,6 +31,9 @@ post-quantum and zero-knowledge oriented, with signature security tied to hash
 commitments and the hardness of the underlying statement relation. It is an
 educational model, not a production cryptographic implementation.
 
+In the **Challenge**, students write the cheating prover themselves in Python and measure how
+often the verifier accepts a false claim.
+
 ## Exhibits
 
 1. **The Idea** — the three-card XOR analogy (XOR = + mod 2 in GF(2)), bridged
@@ -48,6 +51,44 @@ educational model, not a production cryptographic implementation.
    kernel) inside, visualized as a permutation rearranging y into x.
 5. **Security Diversity** — assumption diversity table (lattice vs hash vs
    MPCitH), reinforcing that MPCitH is a compiler, not a single scheme.
+6. **Challenge** — write a cheating prover in Python, predict its success rate, and measure it.
+
+## Challenge: Write the Cheating Prover in Python
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-mpcith-sign/#challenge) lets
+students write and run Python in the page. It has two exercises at advanced level.
+
+| Exercise | What the program receives | Predicted result |
+| --- | --- | --- |
+| The verifier names the hidden parties too early | the claim (A, b, q) and the hidden party of each of 3 rounds, with 4 parties | a good program wins every game; a program that always corrupts the same party wins about 1 of 64 |
+| The verifier chooses after you commit | only the claim; the program chooses 2, 4 or 8 parties (N) and 1 to 4 rounds (τ) | at most (1/N)^τ, for example 25% with 4 parties and 1 round |
+
+Every game makes a new claim A·x = b (mod 251) that **no** x satisfies. A true claim would not work
+here: in this toy linear model, anyone can compute a witness from A and b, and then no cheating is
+needed. The program returns a list of rounds, with one pair `(share, output)` for each party. The
+game commits to these values and lets the verifier hide one party per round. A game is won only
+when both of these are true in every round:
+
+1. The outputs of all parties add up to b.
+2. Every opened party has output = A·share. The lab's own `verify()` in `src/mpcith.ts` decides this.
+
+The game checks the first condition itself, because `verify()` sees only the opened parties.
+In the second exercise one game is one attempt against new verifier randomness, so the success rate
+measures the soundness error of the chosen size. The page plays 10 to 400 fresh games and shows
+the student's prediction beside the measured rate and its 95% Wilson interval.
+
+The first worked solution wins every game, and the second one wins at the predicted rate. The
+starters win no game, because honest outputs never add up to b. A program that puts two false
+outputs into one round wins none either, because one of them is always opened. An exception, a
+wrong return type or a timeout stops the run as an error and is never counted as a win. The result
+is about the toy proof in this lab, not about a real signature scheme.
+
+The rules of the game are in `src/challenge/cheating-prover.ts`. Python runs in the browser with
+Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `mpcith-sign-python-kit.zip`, which plays the same games on
+your own computer. It needs Python 3.10 or newer and nothing else. Its source is in
+[`python/`](python/), with its own [README](python/README.md).
 
 ## When to Use It
 
@@ -121,9 +162,20 @@ Run the cryptographic test suite and the browser gate (both gated in CI before
 every deploy):
 
 ```bash
-npm test
-npm run test:a11y   # browser gate (Playwright): on-screen claims + WCAG A/AA
+npm test                          # unit tests and the Python kit tests
+npm run test:a11y                 # browser gate (Playwright): on-screen claims + WCAG A/AA
+npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
 ```
+
+- **43 unit tests**, 12 of them for the Challenge.
+- **13 tests for the Python kit**, which has its own separate Python version of the game.
+- **27 browser tests**, 15 of them for the Challenge. They run real Python in the page.
+- **57 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one
+  changes the production build and makes a named test fail. The measured hashes are in
+  `mutation-evidence-challenge.json`.
+
+`python/fixtures/cheating-prover.json` holds proofs that the page and the kit must both judge in the
+same way. Its values were computed with standard command-line tools, not with this lab's code.
 
 See [VERIFICATION.md](VERIFICATION.md) for the invariants each test enforces.
 

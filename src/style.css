@@ -155,7 +155,8 @@ select {
 }
 
 button {
-  border: 1px solid var(--border);
+  /* The control boundary, not --border: 3:1 against the page wherever its gradient falls (SC 1.4.11). */
+  border: 1px solid var(--control-border);
   background-color: #0c3344;
   color: #e5f6ff;
   padding: 0.52rem 0.75rem;
@@ -1051,3 +1052,57 @@ th {
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--text-main); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+#app > .challenge-callout {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--party-active);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--party-active) 12%, var(--bg-card));
+}
+#app > .challenge-callout a { color: var(--text-main); font-weight: 700; text-underline-offset: 0.15em; }
+#app > .challenge-callout a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-bg: var(--bg-main);
+  --student-bg-raised: var(--bg-card);
+  --student-surface: var(--bg-main-alt);
+  --student-surface-2: var(--bg-card);
+  --student-surface-3: var(--border);
+  --student-border: var(--border);
+  --student-border-strong: var(--control-border);
+  --student-text: var(--text-main);
+  --student-text-dim: var(--text-main);
+  --student-text-muted: var(--text-soft);
+  --accent: var(--party-active);
+  --student-accent: var(--party-active);
+  --student-accent-hover: var(--party-active);
+  --student-accent-ink: var(--bg-main);
+  --student-neutral: var(--text-main);
+  --student-neutral-bg: var(--bg-card);
+  --student-warning: var(--challenge);
+  --student-warning-bg: var(--bg-card);
+  --student-alarm: var(--bad);
+  --student-alarm-bg: var(--bg-card);
+  --student-alarm-ink: var(--text-main);
+  --student-ok: var(--ok);
+  --student-ok-bg: var(--bg-card);
+  --student-ok-ink: var(--text-main);
+  --student-mono: var(--font-mono);
+  --student-display: var(--font-body);
+  box-sizing: border-box;
+  width: min(1288px, calc(100% - 2rem));
+  margin: 0 auto 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  scroll-margin-top: 5rem;
+}
+/* The same outer width as the exhibits inside #app. */
+@media (min-width: 1440px) { #challenge { width: min(1568px, calc(100% - 2rem)); } }
+@media (max-width: 640px) { #challenge { width: calc(100% - 1.5rem); } }
+#challenge #student-reference-explanation { white-space: pre-line; }
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+/* Many code fonts draw "->", "<=" and "==" as one sign that a beginner cannot type. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }

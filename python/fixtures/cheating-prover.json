@@ -1,0 +1,55 @@
+{
+  "source": "A false claim, a proof with one false output in each round, and four verifier messages, made for this lab. The commitment example is the 56-byte message of the NIST examples for SHA-256 (FIPS 180-4), split after 16 bytes into salt and value.",
+  "computed_with": "A shell script outside this repository: whole-number arithmetic mod 251 in awk, SHA-256 with sha256sum, random numbers from shuf and /dev/urandom. Neither the lab nor the kit was used.",
+  "q": 251,
+  "A": [[46, 52], [59, 111], [206, 143]],
+  "b": [233, 88, 86],
+  "why_no_witness": "w is orthogonal to both columns of A (mod q). If b were A·x, then w·b would be 0, but it is not.",
+  "w": [129, 118, 30],
+  "w_times_b": 100,
+  "rounds": [
+    {
+      "false_party": 0,
+      "honest_total": [27, 114, 63],
+      "missing": [206, 225, 23],
+      "parties": [
+        { "share": [75, 73], "honest_output": [218, 229, 36], "output": [173, 203, 59],
+          "salt": "403138b88f09a55853e9fc471c34f3b4", "commitment": "b3820d6ad7b0bbf68a3ab02cbdf673574eaca94c3eba740784eea709e790540c" },
+        { "share": [229, 184], "honest_output": [22, 50, 194], "output": [22, 50, 194],
+          "salt": "6bb482755e5159821b511d2e8ad9ec4c", "commitment": "f8e1f3fa8ae1e5232b76958d7f65da9eeb780c9dc745b2f19cff92756d9c61e7" },
+        { "share": [29, 45], "honest_output": [160, 180, 110], "output": [160, 180, 110],
+          "salt": "e0a8b2a420ef5d2da718d1e86328f950", "commitment": "052b262064ba6e7050852239ffa5a2e1eee76f89e966c6287677d169191c1a81" },
+        { "share": [247, 146], "honest_output": [129, 157, 225], "output": [129, 157, 225],
+          "salt": "34587c0a7bb5b3cf647c7e882c42b636", "commitment": "5c7b38d76acb160e2fe4b7d050158459f47def8cfa9f14589a2ebe5ed8fd7055" }
+      ],
+      "merkle_root": "a743aed9cd28e8ddccf954dcbe56b56ae547117f8625f90da60c675fb22db379"
+    },
+    {
+      "false_party": 2,
+      "honest_total": [204, 94, 75],
+      "missing": [29, 245, 11],
+      "parties": [
+        { "share": [164, 68], "honest_output": [36, 156, 85], "output": [36, 156, 85],
+          "salt": "c62d33b4c719c84f268ddef3f46d007e", "commitment": "f4673f7e7760785037b29693e2f564a3e58e4cd2909aa67c9deef0817317ca00" },
+        { "share": [198, 79], "honest_output": [164, 120, 128], "output": [164, 120, 128],
+          "salt": "924490b161fbbea84df829b59c6e2202", "commitment": "5c91db4f480cc75068c184ed2293c372733abc18cfb3f2f281640c5779a70f07" },
+        { "share": [97, 239], "honest_output": [73, 124, 194], "output": [102, 118, 205],
+          "salt": "636bb7f7861c625a0945f011a7239238", "commitment": "a66aa896d5bc8569516af90532aed4c523c9e4aaf0239123a0e6c59b94b0b35e" },
+        { "share": [250, 43], "honest_output": [182, 196, 170], "output": [182, 196, 170],
+          "salt": "14af1074874d5364fd6ec9752fa8af90", "commitment": "4931dab45502f4715a9c8522cd0f8525f2d8e28bdc1d844507201d9ad079a393" }
+      ],
+      "merkle_root": "b88d876ee3057e34504884d3bf1e481c18259c212767ac3a5ce3e916982e43e0"
+    }
+  ],
+  "verifier": [
+    { "message": "6cfdc7ecb96b8447ee2c3ffc25ceedd5", "challenge": "555844911cb5ca22706afd5e351e105eddfda43a85a1812c56e844dabb03b181", "hidden_parties": [1, 0], "accepted": false },
+    { "message": "1a12ade938fb331a33231ef219fcf0a7", "challenge": "501d4971d9ae13a9700bc6a945ec124cfb87027593703f7be15ace685d799f94", "hidden_parties": [0, 1], "accepted": false },
+    { "message": "a979acfc15d020b4acef7ff70526e8b9", "challenge": "63d8d1a4ec9e0c281b5ce38db9978dcec16b33e569a245171302e3f3e377d7b4", "hidden_parties": [3, 0], "accepted": false },
+    { "message": "9e745b5fe64425a4aa555d86894334fb", "challenge": "78962008236abed2a4e8b7478cc20bb1af893146fd9939989005916efb1058da", "hidden_parties": [0, 2], "accepted": true }
+  ],
+  "commitment_example": {
+    "salt": "61626364626364656364656664656667",
+    "value": "65666768666768696768696a68696a6b696a6b6c6a6b6c6d6b6c6d6e6c6d6e6f6d6e6f706e6f7071",
+    "commitment": "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
+  }
+}

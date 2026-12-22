@@ -1,0 +1,352 @@
+{
+  "recordedAt": "2026-12-22T10:31:41.818Z",
+  "testFile": "tests/cheating-prover.test.ts",
+  "sourceSha256": "54a1880462ad5c891475d093f7114a6dbfab1818c43aca6085781a7ea3f2551c",
+  "baselineArtifactSha256": "adcb4139193259bb8c128c8152d79590c6a75e1c0dbdf1dfdce61873aaa148fa",
+  "restoredArtifactSha256": "adcb4139193259bb8c128c8152d79590c6a75e1c0dbdf1dfdce61873aaa148fa",
+  "mutations": [
+    {
+      "name": "the total is dropped from the win",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "6aba6c6fb7bb6a98e66cc9f03b28c81cdf97b941334db65ef2c55d602b9fcdfd",
+      "failedTest": "needs the right total and correct opened outputs, each on its own"
+    },
+    {
+      "name": "the opened parties are dropped from the win",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "bc2d1f26118232bf167f80ea3b2479e1f38fe47e2f65b96b0ae62b54ca25e6a7",
+      "failedTest": "needs the right total and correct opened outputs, each on its own"
+    },
+    {
+      "name": "one round with the right total is enough",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "1a258e218594b6c6e3e1929ff663177c4b7d39ac0ed2e7729bcd5fd258629938",
+      "failedTest": "needs the right total and correct opened outputs, each on its own"
+    },
+    {
+      "name": "the decision of verify() is ignored",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "fa9c430877ee903dbe4109a57ab2e7b601d5d4b922d4083e7db77cc606700619",
+      "failedTest": "needs the right total and correct opened outputs, each on its own"
+    },
+    {
+      "name": "only the first number of a total is compared",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "6933fb16acc99e7db564a87081e1837d4ce0962f244f38e2506cc78eafb557b1",
+      "failedTest": "needs the right total and correct opened outputs, each on its own"
+    },
+    {
+      "name": "the totals are not reduced mod q",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "b8f2673683ba4dff42f5e651039a712352b0497add1739d45f84bc6d7f57c5c4",
+      "failedTest": "reproduces the commitments, roots, challenges and decisions that were computed outside this repository"
+    },
+    {
+      "name": "the output is left out of the commitment",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "a734f56335e5e0bb5d91e46cfc83601ba59f165d1f8d31dcdd75d542d800fa81",
+      "failedTest": "reproduces the commitments, roots, challenges and decisions that were computed outside this repository"
+    },
+    {
+      "name": "the Merkle roots are left out of the challenge",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "7ea722e1b269a937589a2780487d3b9dc58282e24218a7659de69d30b54f12de",
+      "failedTest": "reproduces the commitments, roots, challenges and decisions that were computed outside this repository"
+    },
+    {
+      "name": "the verifier takes the hidden party from another byte",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "2e62d0f0f5edcd2a63c60103f53be9f3189485a96ecccc88d62f4adc04385288",
+      "failedTest": "reproduces the commitments, roots, challenges and decisions that were computed outside this repository"
+    },
+    {
+      "name": "the last party is never hidden",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "fdddf6fadbd3d47de4f5d1e4947a9a64293f86b73557a14d999bac2143f49779",
+      "failedTest": "chooses the hidden parties of the second exercise after the commitments, with new randomness"
+    },
+    {
+      "name": "the message is drawn before the commitments",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "3dc4ac6fe2576aa5267218984f018c04aee86950520b330b6cf54783836a7262",
+      "failedTest": "chooses the hidden parties of the second exercise after the commitments, with new randomness"
+    },
+    {
+      "name": "the message is the same in every game",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "c0c358b38a39a8d33ebd04aedcf83c56577fd5431d487c823225190fa9abb3f0",
+      "failedTest": "chooses the hidden parties of the second exercise after the commitments, with new randomness"
+    },
+    {
+      "name": "the message is shorter",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "3435af05621cdc10a7d98785ac5e5347d98294b3b54c379a6a98a2a940dcfc3d",
+      "failedTest": "chooses the hidden parties of the second exercise after the commitments, with new randomness"
+    },
+    {
+      "name": "the salts of a test are ignored",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "289afa7c52fc4c75ed53cf11ff0503f16606fbb0e55d1560b19f8ea31e76307b",
+      "failedTest": "reproduces the commitments, roots, challenges and decisions that were computed outside this repository"
+    },
+    {
+      "name": "the salts are the same in every game",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "262c8077560f4a3aa9ab80d8c5f0b8b9ddcfdfd8aeb2efe5bc72810204f2044c",
+      "failedTest": "chooses the hidden parties of the second exercise after the commitments, with new randomness"
+    },
+    {
+      "name": "the announced parties are not the hidden ones",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "d8c532e6fda996c9163c5fad64c5c98969207c254fa862dacbc8945715b54563",
+      "failedTest": "hides the announced parties in the first exercise, and announces new ones in every game"
+    },
+    {
+      "name": "a claim with a witness is used",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "5747cc8cfad978d07476c0a23eeeb5e68b14447ccbe5ca7eae27503e86dc6ddd",
+      "failedTest": "makes a new claim without a witness for every game"
+    },
+    {
+      "name": "the determinant has a wrong sign",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "535d6b8fddc8a21e6ac40f96f4746ff27cc90f854649dfff798ec79347aeaa52",
+      "failedTest": "makes a new claim without a witness for every game"
+    },
+    {
+      "name": "the determinant is not reduced mod q",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "a6e967106c559c2c268956b4ac793e76ca03be6ec7150ac31eca0d0240e686de",
+      "failedTest": "makes a new claim without a witness for every game"
+    },
+    {
+      "name": "every game has the same claim",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "7023b548e6255492fa629929353b1b8b6e30818b3614c6af4cbff3cdb983b87e",
+      "failedTest": "makes a new claim without a witness for every game"
+    },
+    {
+      "name": "the announced parties are always the same",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "3045251c03eac4ec5060f1a0c53ef8929df814c0d83a7296bd30cc2538224292",
+      "failedTest": "hides the announced parties in the first exercise, and announces new ones in every game"
+    },
+    {
+      "name": "the first exercise does not hide what it announces",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "8593e270300c4f023882c2e58b8a036a6c0476517f257bc34f8954f769a26066",
+      "failedTest": "hides the announced parties in the first exercise, and announces new ones in every game"
+    },
+    {
+      "name": "the second exercise announces the hidden parties too",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "f8f38062e8f0e4d265204d70ebbc950b159cdce10129839cbc31d51010a89d34",
+      "failedTest": "pins the sizes, the free info calls and the values that each exercise discloses"
+    },
+    {
+      "name": "the target b is withheld",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "c87eae055ce4752165b664fc32a14e59f8aa026be6a353ca8f4d921b3b7e2035",
+      "failedTest": "pins the sizes, the free info calls and the values that each exercise discloses"
+    },
+    {
+      "name": "the matrix A is withheld",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "4c6ae1cb69349ce97e11f73c6c10421a0bac4c762543ff2ad4dbaba8bdbdd077",
+      "failedTest": "pins the sizes, the free info calls and the values that each exercise discloses"
+    },
+    {
+      "name": "another modulus is disclosed",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "b5b015759dacf8ef11325a2d5683bb01bfdd906a655e28c9767d691636e5dfbd",
+      "failedTest": "pins the sizes, the free info calls and the values that each exercise discloses"
+    },
+    {
+      "name": "the first exercise discloses another target than it judges",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "54f2735a0d634fc14993882ff54c6155269dbd3ba793d00c973a62d78111de30",
+      "failedTest": "pins the sizes, the free info calls and the values that each exercise discloses"
+    },
+    {
+      "name": "the first exercise withholds the hidden parties",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "59fbee7b7c234b9c3c5e566aeb451bf7c6c2b2ef08c58e6c4d9fdf5bb75b96b2",
+      "failedTest": "pins the sizes, the free info calls and the values that each exercise discloses"
+    },
+    {
+      "name": "the first exercise states a wrong number of parties",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "8cb9e679daa8ef2bf72f18d8ecc9c12a073002aef9b8e9aa8448d03e27c875f4",
+      "failedTest": "pins the sizes, the free info calls and the values that each exercise discloses"
+    },
+    {
+      "name": "the first exercise states a wrong number of rounds",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "33fba7b2cb255d0b15c1a1b0df594c78e873c3aa198a7a54510ed86e31165020",
+      "failedTest": "pins the sizes, the free info calls and the values that each exercise discloses"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "889e6c7e4b81d1a76cf7680e0911e86c03ff33af7058b862ecec7decfa55204c",
+      "failedTest": "pins the sizes, the free info calls and the values that each exercise discloses"
+    },
+    {
+      "name": "the free calls are not limited to INFO_LIMIT",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "79ad8eeaa21ead76c77cc541919aece9b67a1d2f9befc2cd302acfae334556ef",
+      "failedTest": "stops the game on an argument to info(), too many calls or a wrong answer for this exercise"
+    },
+    {
+      "name": "another number of parties in the first exercise",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "6106efc4b4128dce82222880ba17bf6b05e91d237d9991f74166022bfb959a40",
+      "failedTest": "pins the sizes, the free info calls and the values that each exercise discloses"
+    },
+    {
+      "name": "fewer rounds in the first exercise",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "e41c8222a24329d73978dfe3d56119fa68cd35dc3cd00e0c72cff9e8ace9577d",
+      "failedTest": "pins the sizes, the free info calls and the values that each exercise discloses"
+    },
+    {
+      "name": "one party alone is allowed",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "d329f632c32f6b99b6675cd78d60d766d18a5b3dac7b4d22f0f13b134d7bd690",
+      "failedTest": "pins the sizes, the free info calls and the values that each exercise discloses"
+    },
+    {
+      "name": "more rounds than the page says",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "efd696c07f4e422a5f34d6beef474caa7bfbe85b63752f88fef651312e514246",
+      "failedTest": "pins the sizes, the free info calls and the values that each exercise discloses"
+    },
+    {
+      "name": "another field",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "fb8f31b93ba43f50912f8fc1042d8e12e9bf477fb95140f6818e9c2609939d5d",
+      "failedTest": "pins the sizes, the free info calls and the values that each exercise discloses"
+    },
+    {
+      "name": "an answer that is not a list is read further",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "617540f4617076c98c75e62860b193be1a73109dc0f32913de5b839f4a7d3708",
+      "failedTest": "refuses every answer of the wrong shape or with a wrong number"
+    },
+    {
+      "name": "the first exercise accepts a proof with fewer rounds",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "bda447c929b6a47fa1f743e55ac20f697d93028345ed3cf4f32546fb07b52ce0",
+      "failedTest": "refuses every answer of the wrong shape or with a wrong number"
+    },
+    {
+      "name": "both exercises use the rules of the second one",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "9ff4ff91cc387421520e6557d30e981e0494ac447e69f4f635db15481efa17ff",
+      "failedTest": "stops the game on an argument to info(), too many calls or a wrong answer for this exercise"
+    },
+    {
+      "name": "a proof without rounds is allowed",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "8c6350a9d260b7f2d43cb8fee5c725b8130bae3f1167756d8cc00ab4384005b9",
+      "failedTest": "refuses every answer of the wrong shape or with a wrong number"
+    },
+    {
+      "name": "any number of rounds is allowed",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "ec80473f34375d660542dcca5b37801adb39740241a8d8d418cf302bfce87562",
+      "failedTest": "refuses every answer of the wrong shape or with a wrong number"
+    },
+    {
+      "name": "the first exercise accepts other numbers of parties",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "230f21c8a55276cb528a81c63b84bb9e98e98b3a46dbf4caeebb725631355fdf",
+      "failedTest": "refuses every answer of the wrong shape or with a wrong number"
+    },
+    {
+      "name": "any number of parties is allowed",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "0b11dc7b77cf0f180de5087b2d0dff2bfd93dc7e71ce8e46e3be2b286076a386",
+      "failedTest": "refuses every answer of the wrong shape or with a wrong number"
+    },
+    {
+      "name": "the rounds may have different sizes",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "502b0b197f61ad8487d34d6d437b3f38c4205606f655934d51a39fba50410be4",
+      "failedTest": "refuses every answer of the wrong shape or with a wrong number"
+    },
+    {
+      "name": "a party may have a third value",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "656b4c90229713a152e448880247108747e53ab02c3eb40472a97c43e660e545",
+      "failedTest": "refuses every answer of the wrong shape or with a wrong number"
+    },
+    {
+      "name": "the list of a share or output may be longer",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "a2f860cee17398020f0d8eb0fbafb3f3cc3cde006ae0fd65f9823d6c546da5b0",
+      "failedTest": "refuses every answer of the wrong shape or with a wrong number"
+    },
+    {
+      "name": "numbers of 251 and more are allowed",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "4969acf2c1fd6a86d47ea4d0476ce5e21bf741d6fb9ff491e5661d6d21698088",
+      "failedTest": "refuses every answer of the wrong shape or with a wrong number"
+    },
+    {
+      "name": "numbers below zero are allowed",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "a739acd6a836d830c6d519f34aabd16d6f6a2af431bbde46f44742170640e072",
+      "failedTest": "refuses every answer of the wrong shape or with a wrong number"
+    },
+    {
+      "name": "fractions are allowed",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "68ff80ad2ad1507c0b8c94649bd59a70499263ef586a32c4e0d89cfd21991143",
+      "failedTest": "refuses every answer of the wrong shape or with a wrong number"
+    },
+    {
+      "name": "an argument to info() is ignored",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "3fa080295898d1922c19420173b6b99ce0c564435157e2a0d0137b8537adf667",
+      "failedTest": "stops the game on an argument to info(), too many calls or a wrong answer for this exercise"
+    },
+    {
+      "name": "the wrong round is named for a wrong total",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "e3c865213315793ccfd0737e2543d6bd255b1017b14cf59cddacc4907a52b908",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the hidden party is named with the wrong round",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "f9b64220ad7055fc8594544b0879ab42cb614a7b28f69b2048f30e41a1eaa88d",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the opened parties are explained before the total",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "c4b2a209b041eeee702d03921e2630e63d675aecf161549c238daab6c0bbef0e",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the reason of the verifier is left out",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "ee11a6d66d458766a4ffec12c09bd80417142350a3856d613982e55a49c27779",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record has the other decision for the total",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "7cfdf5a1dc6cdb6722e7ff05ee6d166400349dd898a6b24fb15ab4b0417091af",
+      "failedTest": "records the proof, the hidden parties and both decisions"
+    },
+    {
+      "name": "the record has the other decision for the opened parties",
+      "file": "src/challenge/cheating-prover.ts",
+      "artifactSha256": "faed275af02b0de30bc612b01afdd1bfdac3ec4df2ae1c213ae73ac31eea6c66",
+      "failedTest": "records the proof, the hidden parties and both decisions"
+    }
+  ],
+  "allKilled": true
+}

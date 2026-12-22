@@ -104,9 +104,12 @@ describe('Exhibit 2 UI', () => {
   it('opens a zero-knowledge experiment after a full Verify', async () => {
     await import('../src/main.ts');
     await tick();
-    await clickAndSettle('run-mpc');
+    // Wait for each result itself: a fixed number of turns is too few on a busy machine.
+    await clickAndSettle('run-mpc', () =>
+      /Trigger challenge/.test(document.querySelector('.verify-result')?.textContent ?? ''),
+    );
     await clickAndSettle('run-challenge');
-    await clickAndSettle('run-verify');
+    await clickAndSettle('run-verify', () => document.querySelector('.zk-details[open]') !== null);
     // The panel distinguishes fixed opened shares from a complete transcript,
     // preserves the required-output check, and states its simulator limitation.
     const zk = document.querySelector('.zk-details[open]');

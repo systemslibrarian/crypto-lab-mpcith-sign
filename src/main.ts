@@ -26,6 +26,7 @@ import {
   type PERKKeyPair,
   type PERKParams,
 } from './perk';
+import { mountCheatingProverChallenge } from './student-challenge';
 
 const appRoot = document.querySelector<HTMLDivElement>('#app');
 if (!appRoot) {
@@ -863,6 +864,7 @@ function render(): void {
         <p class="cl-hero-why-text">Quantum computers exist today. Fault tolerance controls errors. Q-Day for signatures would mean a quantum computer could forge signatures under real public keys in a practical time. MPCitH builds a signature from a hash function plus one hard problem — syndrome decoding, permuted kernel, MQ — a post-quantum fallback whose assumptions differ from lattice schemes rather than being strictly weaker.</p>
       </aside>
     </header>
+    <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
     <main class="layout" id="main" tabindex="-1">
       <section class="panel">
@@ -1380,3 +1382,18 @@ xorThreeCardGame(42);
 void runFiatShamirDemo();
 void runPerkKeygen();
 render();
+
+// The Challenge stands outside #app, so drawing the exhibits again never touches a student's program.
+const challenge = document.getElementById('challenge');
+if (challenge) {
+  mountCheatingProverChallenge(challenge);
+
+  // Earlier Challenge links in the Crypto Lab catalog used these two names.
+  const openOldLinks = (): void => {
+    if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    challenge.scrollIntoView({ block: 'start' });
+  };
+  openOldLinks();
+  window.addEventListener('hashchange', openOldLinks);
+}

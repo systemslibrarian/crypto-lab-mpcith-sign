@@ -57,6 +57,18 @@ broken invariant blocks deployment.
 23. The Round 3 sentence dates the advancement to May 14, 2026, cites NIST
     IR 8610, and takes its category grouping from IR 8610 Table 3 alone.
 
+## The Challenge (`tests/cheating-prover.test.ts`, `python/tests/test_kit.py`)
+
+24. Every game makes a new claim that no x satisfies.
+25. A game is won only when the outputs of all parties add up to b and every
+    opened party is correct, in every round.
+26. In a round, one false output passes for exactly one choice of the hidden party.
+    Two false outputs never pass.
+27. The verifier of the second exercise chooses with new randomness after the
+    commitments are fixed.
+28. The page and the Python kit give the same decisions for the proofs in
+    `python/fixtures/cheating-prover.json`, which were computed outside both.
+
 ## Manual / build checks
 
 - `npm run build` compiles with zero TypeScript errors (`tsc` then `vite build`).

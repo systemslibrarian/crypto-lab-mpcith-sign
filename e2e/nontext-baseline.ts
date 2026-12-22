@@ -17,20 +17,5 @@ export const NONTEXT_BASELINE: Record<
   string,
   { ratio: number; required: number; unverified: boolean }
 > = {
-  "control-boundary|a.cl-btn": { ratio: 2.45, required: 3.0, unverified: false },
-  "control-boundary|button#cheat-100": { ratio: 1.78, required: 3.0, unverified: false },
-  "control-boundary|button#cheat-once": { ratio: 1.79, required: 3.0, unverified: false },
-  "control-boundary|button#cheat-reset": { ratio: 1.78, required: 3.0, unverified: false },
-  "control-boundary|button#perk-keygen": { ratio: 1.84, required: 3.0, unverified: false },
-  "control-boundary|button#perk-reveal": { ratio: 1.82, required: 3.0, unverified: false },
-  "control-boundary|button#perk-sign": { ratio: 1.82, required: 3.0, unverified: false },
-  "control-boundary|button#perk-verify": { ratio: 1.83, required: 3.0, unverified: false },
-  "control-boundary|button#reshuffle-cards": { ratio: 1.75, required: 3.0, unverified: false },
-  "control-boundary|button#run-challenge": { ratio: 1.81, required: 3.0, unverified: false },
-  "control-boundary|button#run-fs": { ratio: 1.83, required: 3.0, unverified: false },
-  "control-boundary|button#run-mpc": { ratio: 1.81, required: 3.0, unverified: false },
-  "control-boundary|button#run-verify": { ratio: 1.81, required: 3.0, unverified: false },
-  "control-boundary|button#sign-this-round": { ratio: 1.81, required: 3.0, unverified: false },
-  "control-boundary|button#split-secret": { ratio: 1.82, required: 3.0, unverified: false },
-  "control-boundary|button#tamper-fs": { ratio: 1.83, required: 3.0, unverified: false }
+  "control-boundary|a.cl-btn": { ratio: 2.45, required: 3.0, unverified: false }
 };
