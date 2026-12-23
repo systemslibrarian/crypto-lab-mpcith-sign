@@ -1,6 +1,6 @@
 {
   "checkedUtc": "2026-12-22T02:02:43.596968+00:00",
-  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions, secure-implementation standards, and the signature-construction, weak Fiat–Shamir and side-channel research papers added to Further reading on 2026-12-23. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
       "doi": "10.1145/1250790.1250794",
@@ -87,6 +87,64 @@
       "editionNote": "CRYPTO 1987 proceedings published in 1988; the event and publication years are distinct.",
       "catalogRowAtCheck": 28415,
       "catalogIdentityStatus": "Current Master Catalog DOI matched to the published work; catalog and publisher PDF byte equivalence is not inferred."
+    },
+    {
+      "doi": "10.1145/3133956.3133997",
+      "title": "Post-Quantum Zero-Knowledge and Signatures from Symmetric-Key Primitives",
+      "authors": [
+        "Melissa Chase",
+        "David Derler",
+        "Steven Goldfeder",
+        "Claudio Orlandi",
+        "Sebastian Ramacher",
+        "Christian Rechberger",
+        "Daniel Slamanig",
+        "Greg Zaverucha"
+      ],
+      "year": 2017,
+      "venue": "Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security",
+      "pages": "1825-1842",
+      "catalogId": "EP2017-0279",
+      "citation": "Melissa Chase, David Derler, Steven Goldfeder, Claudio Orlandi, Sebastian Ramacher, Christian Rechberger, Daniel Slamanig, Greg Zaverucha. Post-Quantum Zero-Knowledge and Signatures from Symmetric-Key Primitives. Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security (CCS 2017), pp. 1825–1842, 2017.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3133956.3133997"
+    },
+    {
+      "doi": "10.1109/sp46215.2023.10179408",
+      "title": "Weak Fiat-Shamir Attacks on Modern Proof Systems",
+      "authors": [
+        "Quang Dao",
+        "Jim Miller",
+        "Opal Wright",
+        "Paul Grubbs"
+      ],
+      "year": 2023,
+      "venue": "2023 IEEE Symposium on Security and Privacy (SP)",
+      "pages": "199-216",
+      "catalogId": "EP2023-0691",
+      "citation": "Quang Dao, Jim Miller, Opal Wright, Paul Grubbs. Weak Fiat-Shamir Attacks on Modern Proof Systems. 2023 IEEE Symposium on Security and Privacy (SP), pp. 199–216, 2023.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp46215.2023.10179408"
+    },
+    {
+      "doi": "10.46586/tches.v2021.i4.239-282",
+      "title": "Side-Channel Protections for Picnic Signatures",
+      "authors": [
+        "Diego F. Aranha",
+        "Sebastian Berndt",
+        "Thomas Eisenbarth",
+        "Okan Seker",
+        "Akira Takahashi",
+        "Luca Wilke",
+        "Greg Zaverucha"
+      ],
+      "year": 2021,
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+      "pages": "239-282",
+      "catalogId": "CL1332",
+      "citation": "Diego F. Aranha, Sebastian Berndt, Thomas Eisenbarth, Okan Seker, Akira Takahashi, Luca Wilke, Greg Zaverucha. Side-Channel Protections for Picnic Signatures. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2021(4), pp. 239–282, 2021.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2021.i4.239-282"
     }
   ],
   "catalogSelection": {

@@ -24,11 +24,35 @@
     "note": "The original Fiat–Shamir work supplies the historical approach for replacing an interactive challenge with a hash-derived challenge. The lab’s MPC-in-the-head transcript has its own statement, commitments and encodings; this reference is not a proof of that custom composition."
   },
   {
+    "label": "Signatures from symmetric-key zero-knowledge proofs",
+    "citation": "Melissa Chase, David Derler, Steven Goldfeder, Claudio Orlandi, Sebastian Ramacher, Christian Rechberger, Daniel Slamanig, Greg Zaverucha. Post-Quantum Zero-Knowledge and Signatures from Symmetric-Key Primitives. Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security (CCS 2017), pp. 1825–1842, 2017.",
+    "doi": "10.1145/3133956.3133997",
+    "catalogId": "EP2017-0279",
+    "checkedUtc": "2026-12-23",
+    "note": "Builds signatures whose public key is y = f(x) for a symmetric-key one-way function f and whose signature is a non-interactive zero-knowledge proof of x bound to the message, made with the Fiat–Shamir or Unruh transform; Exhibit 3 has the same shape, with a toy linear statement in place of a cipher circuit."
+  },
+  {
     "label": "Merkle hash-tree foundation",
     "citation": "Ralph C. Merkle. A Digital Signature Based on a Conventional Encryption Function. Advances in Cryptology — CRYPTO ’87, LNCS 293, pp. 369–378, 1988.",
     "doi": "10.1007/3-540-48184-2_32",
     "catalogId": "CL10143",
     "checkedUtc": "2026-12-22",
     "note": "Merkle’s hash-tree construction supplies the foundation for authenticating a set of committed values with a compact path. This is the tree layer used by the lab’s commitments, not the same signature construction as MPC-in-the-head signing."
+  },
+  {
+    "label": "Weak Fiat–Shamir attacks",
+    "citation": "Quang Dao, Jim Miller, Opal Wright, Paul Grubbs. Weak Fiat-Shamir Attacks on Modern Proof Systems. 2023 IEEE Symposium on Security and Privacy (SP), pp. 199–216, 2023.",
+    "doi": "10.1109/sp46215.2023.10179408",
+    "catalogId": "EP2023-0691",
+    "checkedUtc": "2026-12-23",
+    "note": "Finds 30 open-source implementations of 12 proof systems that use the so-called weak Fiat–Shamir transformation and builds knowledge-soundness attacks on four of them, including Bulletproofs and Plonk; it is the weak Fiat–Shamir failure named under What Can Go Wrong for Exhibit 3: a challenge that does not bind everything the prover chose, the flaw the Challenge’s first exercise exploits in the interactive game."
+  },
+  {
+    "label": "Side-channel attack and masking for MPC-in-the-head signatures",
+    "citation": "Diego F. Aranha, Sebastian Berndt, Thomas Eisenbarth, Okan Seker, Akira Takahashi, Luca Wilke, Greg Zaverucha. Side-Channel Protections for Picnic Signatures. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2021(4), pp. 239–282, 2021.",
+    "doi": "10.46586/tches.v2021.i4.239-282",
+    "catalogId": "CL1332",
+    "checkedUtc": "2026-12-23",
+    "note": "Presents a new attack showing that known side-channel countermeasures are not sufficient when the MPC protocol uses preprocessing, as in Picnic3, then masks the Katz–Kolesnikov–Wang proof system and measures the cost on an ARM Cortex-M4; read it with Exhibit 5’s power-leakage note and the warning under What Can Go Wrong that this lab’s code is not side-channel hardened."
   }
 ]

@@ -148,14 +148,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-
-- [crypto-lab-multivariate](https://systemslibrarian.github.io/crypto-lab-multivariate/) — UOV multivariate signatures, another non-lattice PQ family.
-- [crypto-lab-sphincs-ledger](https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/) — SLH-DSA hash-based signatures, also built on symmetric assumptions.
-- [crypto-lab-dilithium-seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/) — ML-DSA lattice signatures for assumption comparison.
-- [crypto-lab-falcon-seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/) — Falcon/FN-DSA NTRU lattice signatures.
-- [crypto-lab-zk-proof-lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/) — the Fiat-Shamir and commitment machinery underlying MPCitH.
-
 ## Testing
 
 Run the cryptographic test suite and the browser gate (both gated in CI before
@@ -196,11 +188,28 @@ Exhibit 2 published, and PERK's `x` against the `y` slots `π` names.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **MPC-in-the-head construction.** Yuval Ishai, Eyal Kushilevitz, Rafail Ostrovsky, Amit Sahai. Zero-knowledge from secure multiparty computation. Proceedings of the 39th Annual ACM Symposium on Theory of Computing, 2007, pp. 21-30. [doi:10.1145/1250790.1250794](https://doi.org/10.1145/1250790.1250794). The original STOC 2007 construction paper; its separate journal edition has a different title and DOI.
 - **SHA-256 commitment component.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The hash-function standard for the SHA-256 commitments.
 - **Original Fiat–Shamir approach.** Amos Fiat, Adi Shamir. How To Prove Yourself: Practical Solutions to Identification and Signature Problems. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 186–194, 1987. [doi:10.1007/3-540-47721-7_12](https://doi.org/10.1007/3-540-47721-7_12). The original Fiat–Shamir work supplies the historical approach for replacing an interactive challenge with a hash-derived challenge. The lab’s MPC-in-the-head transcript has its own statement, commitments and encodings; this reference is not a proof of that custom composition.
+- **Signatures from symmetric-key zero-knowledge proofs.** Melissa Chase, David Derler, Steven Goldfeder, Claudio Orlandi, Sebastian Ramacher, Christian Rechberger, Daniel Slamanig, Greg Zaverucha. Post-Quantum Zero-Knowledge and Signatures from Symmetric-Key Primitives. Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security (CCS 2017), pp. 1825–1842, 2017. [doi:10.1145/3133956.3133997](https://doi.org/10.1145/3133956.3133997). Builds signatures whose public key is y = f(x) for a symmetric-key one-way function f and whose signature is a non-interactive zero-knowledge proof of x bound to the message, made with the Fiat–Shamir or Unruh transform; Exhibit 3 has the same shape, with a toy linear statement in place of a cipher circuit.
 - **Merkle hash-tree foundation.** Ralph C. Merkle. A Digital Signature Based on a Conventional Encryption Function. Advances in Cryptology — CRYPTO ’87, LNCS 293, pp. 369–378, 1988. [doi:10.1007/3-540-48184-2_32](https://doi.org/10.1007/3-540-48184-2_32). Merkle’s hash-tree construction supplies the foundation for authenticating a set of committed values with a compact path. This is the tree layer used by the lab’s commitments, not the same signature construction as MPC-in-the-head signing.
+- **Weak Fiat–Shamir attacks.** Quang Dao, Jim Miller, Opal Wright, Paul Grubbs. Weak Fiat-Shamir Attacks on Modern Proof Systems. 2023 IEEE Symposium on Security and Privacy (SP), pp. 199–216, 2023. [doi:10.1109/sp46215.2023.10179408](https://doi.org/10.1109/sp46215.2023.10179408). Finds 30 open-source implementations of 12 proof systems that use the so-called weak Fiat–Shamir transformation and builds knowledge-soundness attacks on four of them, including Bulletproofs and Plonk; it is the weak Fiat–Shamir failure named under What Can Go Wrong for Exhibit 3: a challenge that does not bind everything the prover chose, the flaw the Challenge’s first exercise exploits in the interactive game.
+- **Side-channel attack and masking for MPC-in-the-head signatures.** Diego F. Aranha, Sebastian Berndt, Thomas Eisenbarth, Okan Seker, Akira Takahashi, Luca Wilke, Greg Zaverucha. Side-Channel Protections for Picnic Signatures. IACR Transactions on Cryptographic Hardware and Embedded Systems, 2021(4), pp. 239–282, 2021. [doi:10.46586/tches.v2021.i4.239-282](https://doi.org/10.46586/tches.v2021.i4.239-282). Presents a new attack showing that known side-channel countermeasures are not sufficient when the MPC protocol uses preprocessing, as in Picnic3, then masks the Katz–Kolesnikov–Wang proof system and measures the cost on an ARM Cortex-M4; read it with Exhibit 5’s power-leakage note and the warning under What Can Go Wrong that this lab’s code is not side-channel hardened.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+The page and this list share `src/reading.json`, and Related demos below comes from `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [ZK Proof Lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/)
+- [SPHINCS+ Ledger](https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/)
+- [Multivariate UOV](https://systemslibrarian.github.io/crypto-lab-multivariate/)
+- [Dilithium Seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/)
+- [Falcon Seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/)
+
+<!-- END GENERATED RELATED DEMOS -->

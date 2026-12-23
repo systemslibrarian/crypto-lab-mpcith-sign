@@ -1,0 +1,7 @@
+[
+  { "id": "zk-proof-lab", "title": "ZK Proof Lab" },
+  { "id": "sphincs-ledger", "title": "SPHINCS+ Ledger" },
+  { "id": "multivariate", "title": "Multivariate UOV" },
+  { "id": "dilithium-seal", "title": "Dilithium Seal" },
+  { "id": "falcon-seal", "title": "Falcon Seal" }
+]
