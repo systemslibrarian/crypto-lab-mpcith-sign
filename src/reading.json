@@ -45,7 +45,7 @@
     "doi": "10.1109/sp46215.2023.10179408",
     "catalogId": "EP2023-0691",
     "checkedUtc": "2026-12-23",
-    "note": "Finds 30 open-source implementations of 12 proof systems that use the so-called weak Fiat–Shamir transformation and builds knowledge-soundness attacks on four of them, including Bulletproofs and Plonk; it is the weak Fiat–Shamir failure named under What Can Go Wrong for Exhibit 3: a challenge that does not bind everything the prover chose, the flaw the Challenge’s first exercise exploits in the interactive game."
+    "note": "Finds 30 open-source implementations of 12 proof systems that use the so-called weak Fiat–Shamir transformation and builds knowledge-soundness attacks on four of them, including Bulletproofs and Plonk; this is the weak Fiat–Shamir failure in the README’s What Can Go Wrong list, a challenge hash that leaves out some of the commitments or public inputs, and the Challenge’s first exercise shows the interactive version of the same mistake: a verifier that names the hidden parties before the prover commits."
   },
   {
     "label": "Side-channel attack and masking for MPC-in-the-head signatures",
@@ -53,6 +53,6 @@
     "doi": "10.46586/tches.v2021.i4.239-282",
     "catalogId": "CL1332",
     "checkedUtc": "2026-12-23",
-    "note": "Presents a new attack showing that known side-channel countermeasures are not sufficient when the MPC protocol uses preprocessing, as in Picnic3, then masks the Katz–Kolesnikov–Wang proof system and measures the cost on an ARM Cortex-M4; read it with Exhibit 5’s power-leakage note and the warning under What Can Go Wrong that this lab’s code is not side-channel hardened."
+    "note": "Presents a new attack showing that known side-channel countermeasures are not sufficient when the MPC protocol uses preprocessing, as in Picnic3, then masks the Katz–Kolesnikov–Wang proof system and measures the cost on an ARM Cortex-M4; read it with Exhibit 5’s power-leakage note and the README’s warning under What Can Go Wrong that this lab’s code is not side-channel hardened."
   }
 ]
