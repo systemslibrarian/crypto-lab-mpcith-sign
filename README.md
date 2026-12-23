@@ -178,12 +178,6 @@ to, the party shares against the witness, the party outputs against the publishe
 cheating tally against `(1/N)^τ`, the threaded signature against the exact `b`
 Exhibit 2 published, and PERK's `x` against the `y` slots `π` names.
 
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -213,3 +207,9 @@ The page and this list share `src/reading.json`, and Related demos below comes f
 - [Falcon Seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

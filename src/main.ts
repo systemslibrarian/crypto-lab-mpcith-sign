@@ -824,6 +824,42 @@ function renderPerkPermutation(): string {
   `;
 }
 
+/**
+ * The exhibit strip under the hero is a jump menu. The link of the exhibit being
+ * read (the one crossing a line a third of the way down the window) carries
+ * aria-current, which underlines its cell. render() rebuilds the strip, so the
+ * links are looked up afresh each time.
+ */
+function markCurrentExhibit(): void {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip a.exhibit-strip-item'));
+  const line = window.innerHeight / 3;
+  const crossing = links.filter((link) => {
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return false;
+    const box = target.getBoundingClientRect();
+    return box.top <= line && box.bottom > line;
+  });
+  // On a wide screen two exhibits share a row: the one the reader jumped to stands for it, else the first.
+  const current = crossing.find((link) => link.hash === location.hash) ?? crossing[0] ?? null;
+  for (const link of links) {
+    if (link === current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+}
+
+let stripQueued = false;
+function queueStripUpdate(): void {
+  if (stripQueued) return;
+  stripQueued = true;
+  requestAnimationFrame(() => {
+    stripQueued = false;
+    markCurrentExhibit();
+  });
+}
+window.addEventListener('scroll', queueStripUpdate, { passive: true });
+window.addEventListener('resize', queueStripUpdate);
+window.addEventListener('hashchange', queueStripUpdate);
+
 function render(): void {
   // The whole #app is replaced on each render, which would drop keyboard focus
   // (e.g. mid-drag on the N slider). Capture the focused control and its caret
@@ -866,8 +902,20 @@ function render(): void {
     </header>
     <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
+    <nav class="exhibit-strip" aria-label="Exhibits">
+      <ol role="list">
+        <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> The Idea</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> MPC Party Simulation</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-2b"><span class="exhibit-strip-num" aria-hidden="true">02b</span> Play a Cheating Prover</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Fiat-Shamir Signature</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Toy PERK</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Security Diversity</a></li>
+        <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
+      </ol>
+    </nav>
+
     <main class="layout" id="main" tabindex="-1">
-      <section class="panel">
+      <section class="panel" id="exhibit-1">
         <h2>Exhibit 1 — The Idea</h2>
         <p>
           You want to prove you know a secret. Normally: show the secret. That reveals it.
@@ -899,7 +947,7 @@ function render(): void {
         </div>
       </section>
 
-      <section class="panel">
+      <section class="panel" id="exhibit-2">
         <h2>Exhibit 2 — MPC Party Simulation</h2>
         <p class="exhibit-lead">
           Prove you know the <dfn class="gloss" title="The secret input you claim to know — here the vector x solving A·x = b.">witness</dfn>
@@ -972,7 +1020,7 @@ function render(): void {
         </details>
       </section>
 
-      <section class="panel">
+      <section class="panel" id="exhibit-2b">
         <h2>Exhibit 2b — Play a Cheating Prover</h2>
         <p class="exhibit-lead">
           Suppose you <em>don't</em> know the witness. Each attempt below really builds a forged signature —
@@ -1018,7 +1066,7 @@ function render(): void {
         <p class="cheat-result" role="status" aria-live="polite">${esc(cheatState.lastOutcome)}</p>
       </section>
 
-      <section class="panel">
+      <section class="panel" id="exhibit-3">
         <h2>Exhibit 3 — Fiat-Shamir Signature</h2>
         <p class="exhibit-lead">
           The interactive protocol needs a live verifier to send the challenge. Fiat-Shamir replaces that
@@ -1052,7 +1100,7 @@ Verifier recomputes e and checks consistency</pre>
         <pre class="trace" tabindex="0" role="region" aria-label="Challenge derivation trace">${esc(fsSignatureTrace || 'Run the demo to show challenge derivation.')}</pre>
       </section>
 
-      <section class="panel">
+      <section class="panel" id="exhibit-4">
         <h2>Exhibit 4 — Toy PERK</h2>
         <p class="wrapper-bridge">
           <strong>Why a second problem?</strong> Everything above — commit each party&rsquo;s view, open
@@ -1094,7 +1142,7 @@ Verifier recomputes e and checks consistency</pre>
         </div>
       </section>
 
-      <section class="panel">
+      <section class="panel" id="exhibit-5">
         <h2>Exhibit 5 — Security Diversity</h2>
         <aside class="callout" id="vole-leakage-research" aria-label="VOLE-in-the-Head implementation research">
           <strong>Physical leakage is a separate security question — October 18, 2026.</strong>
@@ -1360,6 +1408,8 @@ Verifier recomputes e and checks consistency</pre>
     perkShowPrivate = !perkShowPrivate;
     render();
   });
+
+  markCurrentExhibit();
 
   // Restore keyboard focus (and caret) to whatever control was active before
   // the DOM was rebuilt, so re-renders don't strand keyboard/AT users.
