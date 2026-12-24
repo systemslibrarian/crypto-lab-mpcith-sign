@@ -160,7 +160,7 @@ npm run test:challenge-mutations  # proves that the Challenge tests notice a bro
 ```
 
 - **43 unit tests**, 12 of them for the Challenge.
-- **13 tests for the Python kit**, which has its own separate Python version of the game.
+- **20 tests for the Python kit**, which has its own separate Python version of the game.
 - **27 browser tests**, 15 of them for the Challenge. They run real Python in the page.
 - **57 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one
   changes the production build and makes a named test fail. The measured hashes are in
